@@ -1,0 +1,6 @@
+NUMBER OF BULLETINS TO MAKE03         MEMBER= asos50s  15 JUL 1997  DKPH         
+INEW B=600000TCUS51    F=KWBC,A=DAD,L=LOW,M=MAX66,G=BIG                                 
+INEW B=600000TCUS52    F=KWBC,A=DAD,L=LOW,M=MAX66,G=BIG                 
+INEW B=600000TCUS53    F=KWBC,A=DAD,L=LOW,M=MAX66,G=BIG                                  
+K=TRAN,M=asos,                                                      LAST CARD
+THESE CARDS USED BY FORMBULL TO MAKE 03 BULLETINS: TCUS51,02,03                        

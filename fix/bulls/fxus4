@@ -1,0 +1,4 @@
+NUMBER OF BULLETINS TO MAKE01xxx MEMBER=fxus4 Wed Dec 22 08:56:57 EST 1999 DKPH
+INEW B=600000FXUS04   F=KWBC,A=DAD,L=LOW,M=MAX80,G=BIG,W=QPFPFD                 
+K=TRAN,M=hpc,                                                      LAST CARD
+cards USED TO MAKE fxus4, NFDQPFPFD 

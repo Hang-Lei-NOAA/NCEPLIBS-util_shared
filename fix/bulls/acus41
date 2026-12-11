@@ -1,0 +1,4 @@
+NUMBER OF BULLETINS TO MAKE01xxx MEMBER=acus41 Wed Dec 29 07:39:42 EST 1999 DKPH
+INEW B=600000ACUS41    F=KWBC,A=DAD,L=LOW,M=MAX80,G=BIG,W=SCCNS1 
+K=TRAN,M=hpc,                                                      LAST CARD
+cards USED TO MAKE acus41 kwbc, or afos NFDSCCNS1

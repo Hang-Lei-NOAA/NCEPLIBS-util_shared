@@ -1,0 +1,59 @@
+#___________________________________________________________________________
+# Name     : formbul_config
+# Author   : Peter Henrichsen
+# Purpose  : This perl script is required by formbul.pl
+#            SOME OF THESE VALUES MAY HAVE TO BE CHANGED FOR DIFFERENT COMPUTERS.
+# History  : Fri Oct 13 13:52:18 EDT 2000 Peter Henrichsen
+#            Mon Nov  6 08:05:01 EST 2000 Peter Henrichsen
+#            modified segmentation size to 14800.
+#            Tue Nov 28 08:31:28 EST 2000 Peter Henrichsen
+#            modified to run on the ibm asp.
+#            Wed Dec  6 07:09:12 EST 2000 Peter Henrichsen
+#            modified to use dbn_alert rather than directly calling posttooso.sh
+# Location : This script is found on lnx185 as:
+#          : /tmp_mnt/export/sgi73/peterhen/ibm/formbul/formbul_config
+#          :  & on ibm as
+#          : /nfsuser/g02/wx12ph/util/ush/formbul_config &
+#          : /nwprod/util/ush/formbul_config
+#___________________________________________________________________________
+use File::Copy;
+use Time::Local;
+($sec, $min, $hours, $mday, $mon, $year) = (gmtime) [0,1,2,3,4,5];# Get UTC time for various functions
+$datetime = sprintf("%02d/%02d %02d:%02d:%02dZ ",$mon+1,$mday, $hours, $min,$sec);
+
+$DDHHMM = sprintf("%02d%02d%02d",$mday, $hours, $min);
+
+# Tue Sep 12 08:36:21 EDT 2000
+# modified to tempoaly change maxsize to 3400 and seg size to 3800.
+# RESTORE TO 14500 AND 14800 ON 1ST NOV
+
+$seg_size = 14800 ; # this is the segment size
+# $seg_size = 3800 ; # this is tempary segment size
+
+#$maxsize = 3400 ; # this is the tempary in bytes that is used to determine if
+                  # the bulletin text is to be split into segments.  
+$maxsize = 14500 ; # this is the size in bytes that is used to determine if 
+                    # the bulletin text is to be split into segments.
+$block_size = 1280; # this is the blocking size for the finished bulletin file.
+
+$header = "'100000 PERL FORMBUL VERSION 20001206.50"; # this is the 40 byte header line
+#                                                       that is at the begenning of each
+#                                                       bulletin.
+$valid_centers = '(kwbc|kwhc|kwbj|kwnm|kwnh|kspc|kwno|kkci|kmia|outt|cwao)'; #define valid centers
+
+#############################################################################
+# THE FOLLOWING ARGS ARE DEFINED FOR RUNING ON THE IBM ASP
+# THEY NEED TO BE REDEFINED FOR ANOTHER MACHINE.
+# Wed Dec  6 07:09:12 EST 2000 Peter Henrichsen
+#############################################################################
+
+$POST_IT="$dbn_root/bin/dbn_alert"; # set method for sending bulletin form ibm asp
+
+$deckpath = "$ENV{'FIXshared'}/bulls"; #define the control deck path
+$COMOUTwmo = "$ENV{'COMROOT'}/foreign/bulls";# define COMOUTwmo on ibm asp this is the default if -p arg is missing
+
+$jlog_file = "$ENV{'COMROOT'}/logs/snd2forgn_log"; # the log file name this is the default if -p arg is missing
+
+$senddbn = "NO" ; # this is the default if -s  arg is missing
+
+1;

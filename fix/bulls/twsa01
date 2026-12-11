@@ -1,0 +1,4 @@
+NUMBER OF BULLETINS TO MAKE01        MEMBER= twsa01  05 JAN 1998  DKPH         
+INEW B=600000TWSA01    F=KWBC,A=DAD,L=LOW,M=MAX80,G=SEG                 
+K=TRAN,M=goeseast,                                                    LAST CARD
+THESE CARDS USED BY FORMBULL TO MAKE 01 BULLETIN: TWSA01 GOES EAST SH CD                     

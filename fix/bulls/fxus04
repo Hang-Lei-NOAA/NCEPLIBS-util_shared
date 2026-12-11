@@ -1,0 +1,4 @@
+NUMBER OF BULLETINS TO MAKE01xxx MEMBER=fxus04 Thu Dec 30 06:48:34 EST 1999 DKPH
+INEW B=600000FXUS04   F=KWBC,A=DAD,L=LOW,M=MAX80,G=BIG,W=QPFPFD                 
+K=TRAN,M=hpc,                                                      LAST CARD
+cards USED TO MAKE fxus04 KWBC or afos pil NFDQPFPFD 

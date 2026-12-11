@@ -1,0 +1,3 @@
+number of bulletins to make01xxx member=tbus10  Wed 30 Sep 18:49:44Z 1998 DKPH 
+INEW B=600000TBUS10 F=KWBC,A=DAD,L=LOW,M=MAX80,G=BIG
+K=TRAN,M=man,                                                      LAST CARD

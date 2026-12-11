@@ -1,0 +1,5 @@
+number of bulletins to make01xxx member=fkus2 Tue Dec 28 12:48:44 EST 1999 DKPH 
+INEW B=500000FKUS2 F=KWBC,A=DAD,L=LOW,M=MAX80,G=BIG,W=APGASN
+K=TRAN,M=man,                                                      LAST CARD
+THESE CARDS USED BY FORMBULL TO MAKE BULLETIN: FKUS2 KWBC 
+AFOS PIL NMCAPGASN

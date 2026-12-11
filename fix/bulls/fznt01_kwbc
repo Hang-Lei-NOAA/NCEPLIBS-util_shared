@@ -1,0 +1,5 @@
+NUMBER OF BULLETINS TO MAKE01xxx MEMBER=fznt01_kwbc Fri Jan 14 07:07:37 EST 2000 DKPH
+INEW B=600000FZNT01    F=KWBC,A=DAD,L=LOW,M=MAX80,G=BIG,W=HSFAT1                 
+K=TRAN,M=mpc,                                                      LAST CARD
+CARDS USED BY FORMBULL TO MAKE fznt01 kwbc or NFDHSFAT1 north atlantic high
+seas forecast north of 31N to 67N and west of 35W 

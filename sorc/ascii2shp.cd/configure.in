@@ -1,0 +1,65 @@
+AC_INIT(arcview1/ascii2shp.c)
+
+AC_CONFIG_HEADER(config.h arcview2/config.h)
+AC_PROG_CC()
+AC_PROG_RANLIB()
+AC_CHECK_PROG(AR,ar,ar,:)
+AC_CHECK_FUNCS(strcasecmp stricmp)
+AT_HAVE_UCHAR
+AT_HAVE_INT32
+
+AC_CHECK_FUNCS(strchr strrchr index rindex)
+AC_ARG_ENABLE(aixsize,
+  [  --enable-aixsize=val     build val-bit (32 or 64, default 64)libraries for aix],
+   [at_c_savcflags=${CFLAGS}
+    at_c_savarflags=${ARFLAGS}
+    if test "$enableval" = 32; then
+      if test "$ac_compiler_gnu" = yes; then
+        CFLAGS="${CFLAGS} -maix32"
+      else
+        CFLAGS="${CFLAGS} -q32"
+      fi
+      FFLAGS="${FFLAGS} -q32"
+      ARFLAGS="${ARFLAGS} -X32"
+    else
+      if test "$ac_compiler_gnu" = yes; then
+        CFLAGS="${CFLAGS} -maix64"
+      else
+        CFLAGS="${CFLAGS} -q64"
+      fi
+      FFLAGS="${FFLAGS} -q64"
+      ARFLAGS="${ARFLAGS} -X64"
+    fi
+      AC_CHECK_TYPE(int,
+       [
+         AC_MSG_NOTICE([aixsize=${enableval}])
+       ],
+       [
+         CFLAGS=${at_c_savcflags}
+         ARFLAGS=${at_c_arflags}
+         AC_MSG_ERROR([aixsize not valid])
+       ])
+    ],
+    )
+AC_ARG_ENABLE(nocygwin,
+  [  --enable-nocygwin    within cygwin , create executables independent of cygwin],
+  [ at_c_savcflags=${CFLAGS}
+    CFLAGS="${CFLAGS} -mno-cygwin"
+    AC_CHECK_TYPE(int,
+    [
+      AC_MSG_NOTICE([no-cygwin])
+      libdir=${libdir}/nocygwin/
+      bindir=${bindir}/nocygwin/
+    ],
+    [
+      CFLAGS=${at_c_savcflags}
+      AC_MSG_ERROR([nocygwin not valid])
+    ])
+  ])
+
+
+AC_SUBST(EMAPF_LIB)
+AC_SUBST(PLOT_LIB)
+AC_SUBST(ARFLAGS,)
+AC_OUTPUT(Makefile arcview1/Makefile arcview2/Makefile)
+

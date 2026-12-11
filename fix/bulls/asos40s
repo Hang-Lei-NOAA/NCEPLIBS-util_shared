@@ -1,0 +1,7 @@
+NUMBER OF BULLETINS TO MAKE04         MEMBER= asos40s  15 JUL 1997  DKPH         
+INEW B=600000TCUS40    F=KWBC,A=DAD,L=LOW,M=MAX66,G=BIG                 
+INEW B=600000TCUS41    F=KWBC,A=DAD,L=LOW,M=MAX66,G=BIG                 
+INEW B=600000TCUS42    F=KWBC,A=DAD,L=LOW,M=MAX66,G=BIG                 
+INEW B=600000TCUS43    F=KWBC,A=DAD,L=LOW,M=MAX66,G=BIG                                  
+K=TRAN,M=asos,                                                      LAST CARD
+THESE CARDS USED BY FORMBULL TO MAKE 04 BULLETINS: TCUS40, 01,02,03                        

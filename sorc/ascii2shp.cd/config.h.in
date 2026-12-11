@@ -1,0 +1,19 @@
+#undef USE_STRICMP
+#undef HAVE_STRCHR
+#undef HAVE_STRRCHR
+#undef HAVE_STRCASECMP
+#undef HAVE_INDEX
+#undef HAVE_RINDEX
+#ifdef HAVE_STRCASECMP
+  #define STRCASECMP strcasecmp
+#else 
+  #ifdef USE_STRICMP
+    #define STRCASECMP stricmp
+  #endif
+#endif
+#ifndef FALSE
+#define FALSE (1==0)
+#endif
+#ifndef TRUE
+#define TRUE (1==1)
+#endif

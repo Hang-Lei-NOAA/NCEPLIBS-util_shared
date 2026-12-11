@@ -1,0 +1,173 @@
+K 25
+svn:wc:ra_dav:version-url
+V 83
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2
+END
+LICENSE.LGPL
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/LICENSE.LGPL
+END
+mkinstalldirs
+K 25
+svn:wc:ra_dav:version-url
+V 97
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/mkinstalldirs
+END
+shapefil.h
+K 25
+svn:wc:ra_dav:version-url
+V 94
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/shapefil.h
+END
+shptreedump.c
+K 25
+svn:wc:ra_dav:version-url
+V 97
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/shptreedump.c
+END
+Makefile.in
+K 25
+svn:wc:ra_dav:version-url
+V 95
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/Makefile.in
+END
+shapelib.def
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/shapelib.def
+END
+shpadd.c
+K 25
+svn:wc:ra_dav:version-url
+V 92
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/shpadd.c
+END
+shprewind.c
+K 25
+svn:wc:ra_dav:version-url
+V 95
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/shprewind.c
+END
+dbfadd.c
+K 25
+svn:wc:ra_dav:version-url
+V 92
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/dbfadd.c
+END
+shp_api.html
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/shp_api.html
+END
+dbf_api.html
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/dbf_api.html
+END
+ChangeLog
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/ChangeLog
+END
+shapelib.html
+K 25
+svn:wc:ra_dav:version-url
+V 97
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/shapelib.html
+END
+config.h
+K 25
+svn:wc:ra_dav:version-url
+V 92
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/config.h
+END
+README.tree
+K 25
+svn:wc:ra_dav:version-url
+V 95
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/README.tree
+END
+shptree.c
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/shptree.c
+END
+shputils.c
+K 25
+svn:wc:ra_dav:version-url
+V 94
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/shputils.c
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 90
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/README
+END
+shpopen.c
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/shpopen.c
+END
+dbfopen.c
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/dbfopen.c
+END
+shpcreate.c
+K 25
+svn:wc:ra_dav:version-url
+V 95
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/shpcreate.c
+END
+dbfcreate.c
+K 25
+svn:wc:ra_dav:version-url
+V 95
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/dbfcreate.c
+END
+config.h.in
+K 25
+svn:wc:ra_dav:version-url
+V 95
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/config.h.in
+END
+shpdump.c
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/shpdump.c
+END
+dbfdump.c
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/dbfdump.c
+END
+makeshape.sh
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/makeshape.sh
+END
+shptest.c
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/shptest.c
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 92
+/util_shared/!svn/ver/26/tags/IT-util_shared.v1.0.6-Cray/sorc/ascii2shp.cd/arcview2/Makefile
+END

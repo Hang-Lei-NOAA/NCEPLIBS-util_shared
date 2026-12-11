@@ -1,0 +1,4 @@
+NUMBER OF BULLETINS TO MAKE01         MEMBER= npxx10  03 aug 1998  DKPH         
+INEW B=600000NPXX10    F=KWNO,A=DAD,L=LOW,M=MAX80,G=BIG                 
+K=TRAN,M=sdm,                                                      LAST CARD
+THESE CARDS USED BY FORMBULL TO MAKE 01 BULLETIN: npxx10 sdm admin message                     

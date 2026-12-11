@@ -1,0 +1,6 @@
+NUMBER OF BULLETINS TO MAKE01xxx MEMBER=fxus03_kwnh Thu Dec 30 06:48:34 EST 1999
+INEW B=600000FXUS03    F=KWNH,A=DAD,L=LOW,M=MAX80,G=BIG,W=PMDEP3
+K=TRAN,M=hpc,                                                      LAST CARD
+THESE CARDS USED BY FORMBULL TO MAKE FXUS03 KWNH hpc fcst temp precp or AFOS
+pil NMCPMDEP3 
+ 

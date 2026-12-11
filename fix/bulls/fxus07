@@ -1,0 +1,4 @@
+number of bulletins to make01xxx member=fxus07 Tue Dec 28 10:37:42 EST 1999 DKPH 
+INEW B=600000FXUS07 F=KWBC,A=DAD,L=LOW,M=MAX80,G=BIG,W=PMD30D
+K=TRAN,M=cpc,                                                      LAST CARD
+THESE CARDS USED BY FORMBULL TO MAKE FXUS07 KWBC cpc's 30 day NFDPMD30D

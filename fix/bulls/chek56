@@ -1,0 +1,4 @@
+number of bulletins to make01xxx member=chek56  Mon May 24 12:56:51E 1999 DKPH        
+INEW B=600000CHEK56    F=OUTT,A=DAD,L=LOW,M=MAX80,G=BIG                
+K=TRAN,M=checkout,                                                   LAST CARD
+THESE CARDS USED BY FORMBULL TO MAKE 01 BULLETIN:CHEK56  checkout                     

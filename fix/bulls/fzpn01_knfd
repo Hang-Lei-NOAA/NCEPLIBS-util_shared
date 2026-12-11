@@ -1,0 +1,6 @@
+NUMBER OF BULLETINS TO MAKE01xxx MEMBER=fzpn01_knfd Fri Jan 14 07:07:37 EST 2000 DKPH
+INEW B=600000FZPN01    F=KWBC,A=DAD,L=LOW,M=MAX80,G=BIG,W=HSFEP1                 
+K=TRAN,M=mpc,                                                      LAST CARD
+cards USED TO MAKE FZPN01 KWBC or NFDHSFEP1 pacific high seas forecast
+pacific north of 30N and E of a line from the bearing stright to
+50N 160E

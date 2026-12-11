@@ -1,0 +1,6 @@
+NUMBER OF BULLETINS TO MAKE01xxx MEMBER=fzpn02 Fri Jan 14 07:07:37 EST 2000 DKPH
+INEW B=600000FZPN02    F=KWBC,A=DAD,L=LOW,M=MAX80,G=BIG,W=HSFEP1                 
+K=TRAN,M=mpc,                                                      LAST CARD
+CARDS USED BY FORMBULL TO MAKE fzpn02 kwbc or NFDHSFEP1 high seas forecast
+for pacific N of 30N ans e of a line from the bearing strait to 50N 160E 
+ 

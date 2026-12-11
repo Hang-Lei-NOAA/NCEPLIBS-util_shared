@@ -1,0 +1,59 @@
+C
+C$$$  SUBROUTINE DOCUMENTATION BLOCK  ***
+C
+C SUBROUTINE: F5TO25         CONVERTS 5x5 to 2.5x2.5 DEG. LOLA GRID
+C   AUTHOR:  BOSTELMAN W.J.  ORG:  NP11         DATE: 98-08-19
+C
+C ABSTRACT:  CONVERTS Global 5x5 LOLA to GLOBAL 2.5x2.5 deg. GRID.
+C
+C PROGRAM HISTORY LOG:
+C   96-08-19  Bostelman - Originator
+C
+C USAGE:  CALL F5TO25 (ALOLA, BLOLA)
+C   INPUT ARGUMENTS:  
+C     ALOLA  - 73*37 GLOBAL GRID 5 DEG. LAT,LON
+C
+C   OUTPUT ARGUMENTS: 
+C     BLOLA  - 145*735 GLOBAL GRID 2.5 DEG. LAT,LON
+C
+C   SUBPROGRAMS CALLED:
+C     LIBRARY:  W3FT01
+C     UNIQUE :  NONE
+C
+C ATTRIBUTES:
+C   LANGUAGE: FORTRAN 77
+C   MACHINE:  CRAY
+C
+C$$$
+C
+      SUBROUTINE F5TO25 (ALOLA,BLOLA)
+C
+       REAL        ALOLA(*), BLOLA(*)
+C
+       SAVE
+C
+C
+      IMAXIN = 73
+      JMAXIN = 37
+      DEGIN  = 5.0
+C
+      IMINOU = 1
+      IMAXOU = 145
+      JMINOU = 1
+      JMAXOU = 73
+      DEGOU  = 2.5
+      RDEG   = DEGOU / DEGIN
+C
+      IJ = 1
+      DO J = JMINOU, JMAXOU
+        XJIN  = (J-1) * RDEG + 1.0
+        DO I = IMINOU, IMAXOU
+          XIIN  = (I-1) * RDEG + 1.0
+          CALL W3FT01 (XIIN, XJIN, ALOLA, D, IMAXIN, JMAXIN, 1, 2)
+          BLOLA(IJ) = D
+          IJ = IJ + 1
+        END DO
+      END DO
+C
+      RETURN
+      END

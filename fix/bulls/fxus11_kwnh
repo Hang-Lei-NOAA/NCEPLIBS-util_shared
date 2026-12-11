@@ -1,0 +1,5 @@
+number of bulletins to make01xxx member=fxus11_kwnh Thu Feb 10 15:06:52 EST 2000 DKPH 
+INEW B=600000FXUS11 F=KWNH,A=DAD,L=LOW,M=MAX80,G=BIG,W=PSMKRF
+K=TRAN,M=hpc,                                                      LAST CARD
+USED BY FORMBULL TO MAKE the shef formated bulletin FXUS11 KWNH or PSMKRF
+ 

@@ -1,0 +1,7 @@
+--------------------
+##########  on CRAY   (LUNA or SURGE)   ###############
+module load gcc
+make clean
+./configure
+make
+cp ascii2shp ../../exec

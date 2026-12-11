@@ -1,0 +1,4 @@
+NUMBER OF BULLETINS TO MAKE01xxx MEMBER=fxus02Thu Dec 23 14:11:58 EST 1999 DKPH
+INEW B=600000FXUS02    F=KWBC,A=DAD,L=LOW,M=MAX80,G=BIG,W=PMDEPD                 
+K=TRAN,M=hpc,                                                      LAST CARD
+cards USED TO MAKE fxus02, NFDPMDEPD 

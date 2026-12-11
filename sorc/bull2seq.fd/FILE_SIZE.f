@@ -1,0 +1,135 @@
+C$$$  SUBPROGRAM DOCUMENTATION BLOCK
+C
+C SUBPROGRAM:    FILE_SIZE      DETERMINES SIZE OF GRIB BULLETIN FILE
+C   PRGMMR: BOSTELMAN        ORG: NP11    DATE: 98-11-25
+C
+C ABSTRACT:  DETERMINES THE SIZE OF A GRIB FILE BY UNIX COMMANDS OR 
+C            THE STAT FUNCTION IF AVAILABLE.
+C
+C PROGRAM HISTORY LOG:
+C   98-11-25  W. BOSTELMAN   - Originator
+C 2002-10-11  GILBERT     FOR FROST: With 64-bit addressing the
+C                         file size returned from the STAT function
+C                         is now in element 11 of the array, instead of 8.
+C 2013-01-08  B. VUONG    Changed JSTAT(11) to JSTAT(8)
+C
+C USAGE     CALL FILE_SIZE (FILENAME, MXLEN, KBYTES, IRETC)
+C   INPUT ARGUMENT LIST:
+C     FILENAME    - CHARACTER, Name of file
+C     MXLEN       - INTEGER*4, Maximum size allowed for file
+C
+C   OUTPUT ARGUMENT LIST:
+C     KBYTES      - INTEGER*4, File size measured in bytes
+C     IRETC       - INTEGER,     Return Code
+C
+C   SUBPROGRAMS CALLED:
+C     LIBRARY: NONE
+C
+C ATTRIBUTES:
+C   LANGUAGE: FORTRAN 90 
+C   MACHINE:  CRAY
+C
+C$$$
+C
+      SUBROUTINE FILE_SIZE (FILENAME, MXLEN, KBYTES, IRETC)
+C
+C
+       CHARACTER * 10     JFILE
+       CHARACTER * (*)    FILENAME
+       CHARACTER * 44     NFILE
+       CHARACTER * 80     COMND
+C
+C
+       INTEGER*4          JSTAT (12)
+       INTEGER*4          MXLEN, STAT
+       INTEGER*4          KBYTES
+       INTEGER            IRETC
+C
+C
+C
+       SAVE
+C
+C234567890123456789012345678901234567890123456789012345678901234567890
+C
+       DATA  JFILE   /'fsize.inf '/
+       DATA  COMND(1:37)  /'ls -l               |xargs|cut -d" " '/
+       DATA  COMND(38:51) /'-f5           '/
+       DATA  NFILE   /'                                            '/
+C
+         IRETC = 0
+C
+C ....   USE STAT FUNCTION IF AVAILABLE
+C
+C ....   CALL FUNCTION STAT TO FIND NUMBER OF BYTES IN FILE
+C ....   WORD 8 OF ARRAY JSTAT HAS THE NUMBER OF BYTES IN FILE
+C ....   IF YOUR COMPUTER DOES NOT HAVE THE C FUNCTION STAT
+C ....   COMMENT OUT THE NEXT 17 LINES
+C
+         IF (STAT (FILENAME, JSTAT).EQ.0) THEN
+           KBYTES = JSTAT(8)
+           PRINT *,' NUMBER OF BYTES IN GRIB FILE = ',KBYTES
+           IF (KBYTES .GT. MXLEN ) THEN
+             PRINT *,' GRIB INPUT FILE IS TOO BIG FOR PROGRAM '
+             PRINT *,' CHANGE PARAMETER MAXLEN TO THE LARGER SIZE'
+             IRETC =  25
+           END IF
+         ELSE
+           PRINT *,' ERROR IN FUNCTION STAT GETTING FILE STATS'
+           PRINT *, ' Bulletin data filename = ', FILENAME
+           PRINT *,   ' JSTAT = ',  jstat(8)
+           ierr  =  STAT (FILENAME, JSTAT)
+           PRINT *, ' ierr = ', ierr
+           IRETC =  20
+         END IF
+C
+C            ........ WHEN STAT IS NOT AVAILABLE  ........
+C
+C        IF YOUR COMPUTER DOES NOT HAVE "STAT", YOU MAY BE ABLE TO
+C        USE CALL SYSTEM FROM FORTRAN, THIS WILL EXECUTE UNIX
+C        COMMANDS FROM YOUR FORTRAN PROGRAM. Using ls -l WITH
+C        THE INPUT FILE NAME WE CAN WRITE A FILE fsize.inf
+C        WITH THE NUMBER OF BYTES IN THE FILE.
+C        THIS FILE IS OPENED, READ, AND THE BYTE COUNT DECODED
+C        THIS WILL WORK ON AN IBM RS/6000, AND HP 705, 715, 755,
+C        ETC. UNCOMMENT THE NEXT 24 LINES
+C
+CCC      IRETC = 0
+CCC      NFILE = FILENAME
+CCC      COMND(7:20)  = NFILE(1:14)
+CCC      COMND(41:41) = '>'
+CCC      COMND(42:51) = JFILE(1:10)
+C
+CCC      CALL SYSTEM (COMND)
+C
+C .....  open file made by "ls -l nfile> fsize.inf"
+C
+CCC      OPEN (UNIT=9,FILE=JFILE,STATUS='OLD',
+CCC  &         ACCESS='SEQUENTIAL',FORM='FORMATTED',IOSTAT=IERR)
+CCC      IF (IERR.NE.0) THEN
+CCC        PRINT 8, JFILE, IERR
+CCC8       FORMAT ( ' ERROR OPENING UNIT=9, FILE NAME = ',A10,
+CCC  &     ', IOSTAT = ',I3)
+CCC        IRETC = 8
+CCC      ENDIF
+C
+CCC      IF (IRETC .EQ. 0) THEN
+C
+C ....   Read the record containing the file information
+C
+CCC        READ (9,*, IOSTAT=JERR) KBYTES
+CCC        PRINT *,'KBYTES = ',KBYTES
+CCC        IF (JERR.NE.0) THEN
+CCC          PRINT 9 , JFILE, JERR
+CCC9         FORMAT ( ' ERROR READING UNIT=9, FILE NAME = ',A10,
+CCC  &       ', IOSTAT = ',I3)
+CCC          IRETC = 9
+CCC        ELSEIF (KBYTES .GT. MXLEN) THEN
+CCC          PRINT *,' GRIB INPUT FILE IS TOO BIG FOR PROGRAM  '
+CCC          PRINT *,' CHANGE PARAMETER MAXLEN TO THE LARGER SIZE'
+CCC          IRETC =  25
+CCC        ENDIF
+CCC      ENDIF
+CCC      CLOSE (UNIT=9)
+C
+       RETURN
+      END

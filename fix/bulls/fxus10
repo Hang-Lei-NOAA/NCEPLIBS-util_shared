@@ -1,0 +1,4 @@
+number of bulletins to make01xxx member=fxus10 Wed Dec 22 12:55:27 EST 1999 DKPH
+INEW B=600000FXUS10 F=KWNH,A=DAD,L=LOW,M=MAX80,G=BIG,W=PMDHMD
+K=TRAN,M=man,                                                      LAST CARD
+USED BY FORMBULL TO MAKE the model disscussion message FXUS10 KWNH or NFDPMDHMD

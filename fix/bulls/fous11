@@ -1,0 +1,4 @@
+NUMBER OF BULLETINS TO MAKE01xxx MEMBER=fous11 Thu Dec 23 14:00:43 EST 1999 DKPH
+INEW B=600000FOUS11    F=KWBC,A=DAD,L=LOW,M=MAX80,G=BIG,W=QPFHSD                
+K=TRAN,M=hpc,                                                      LAST CARD
+cards USED TO MAKE fous11, NFDQPFHSD 

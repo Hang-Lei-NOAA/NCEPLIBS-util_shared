@@ -1,0 +1,5 @@
+NUMBER OF BULLETINS TO MAKE02xxx MEMBER=aeus41_parts Wed Aug 11 12:49 1999 DKPH
+INEW  B=600000AEUS41    F=KWBC,L=LOW,M=MAX80
+INEW  B=600000AEUS41    F=KWBC,L=LOW,M=MAX80
+K=TRAN,M=uvi,                                                      LAST CARD
+formbull cards for aeus41, experimental ultraviolet Index Forecast two parts 
