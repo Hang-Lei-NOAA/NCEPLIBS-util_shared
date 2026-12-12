@@ -1,8 +1,10 @@
 # NCEPLIBS-util_shared
 
-NCEP production utilities shared by operational applications
-(util_shared). This is part of the
-[NCEPLIBS](https://github.com/NOAA-EMC/NCEPLIBS) project.
+NCEP production utilities shared by operational applications (util_shared). 
+
+This is part of the [NCEPLIBS](https://github.com/NOAA-EMC/NCEPLIBS) project.
+
+To submit bug reports, feature requests, or other code-related issues including installation and usage questions, please create a GitHub issue. For general NCEPLIBS inquiries, contact Hang Lei or Alex Richert. For issues and pull requests in other repositories (e.g., ufs-weather-model) requiring NCEPLIBS team attention, please tag '@NOAA-EMC/nceplibs'.
 
 ## Contents
 
