@@ -856,12 +856,15 @@ C
 C SUBPROGRAMS CALLED:
 C   IPOLATES
 C   IPOLATEV
-C   IPXWAFS2
+C   IPXWAFS2_GRIB1
 C
 C ATTRIBUTES:
 C   LANGUAGE: FORTRAN
 C
 C$$$
+#ifdef USEIPMOD
+      USE IP_MOD
+#endif
       INTEGER IPOPT(20)
       INTEGER KGDS1(200),KGDS2(200)
       LOGICAL*1 L1(K1),L2(K2)
@@ -878,7 +881,7 @@ C  REGLR TO REGLR SCALAR
 C - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 C  IRREG TO REGLR SCALAR
       ELSEIF(K1F.NE.1.AND.K2F.EQ.1.AND.IV.EQ.0) THEN
-        CALL IPXWAFS2(1,K1,K1F,1,
+        CALL IPXWAFS2_GRIB1(1,K1,K1F,1,
      &                KGDS1,IB1,L1,F1,KGDS1F,IB1F,L1F,F1F,IRET)
         IF(IRET.EQ.0) THEN
           CALL IPOLATES(IP,IPOPT,KGDS1F,KGDS2,K1F,K2,1,IB1F,L1F,F1F,
@@ -890,19 +893,19 @@ C  REGLR TO IRREG SCALAR
         CALL IPOLATES(IP,IPOPT,KGDS1,KGDS2F,K1,K2F,1,IB1,L1,F1,
      &                KI,RLAT,RLON,IB2F,L2F,F2F,IRET)
         IF(IRET.EQ.0) THEN
-          CALL IPXWAFS2(-1,K2,K2F,1,
+          CALL IPXWAFS2_GRIB1(-1,K2,K2F,1,
      &                  KGDS2,IB2,L2,F2,KGDS2F,IB2F,L2F,F2F,IRET)
         ENDIF
 C - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 C  IRREG TO IRREG SCALAR
       ELSEIF(K1F.NE.1.AND.K2F.NE.1.AND.IV.EQ.0) THEN
-        CALL IPXWAFS2(1,K1,K1F,1,
+        CALL IPXWAFS2_GRIB1(1,K1,K1F,1,
      &                KGDS1,IB1,L1,F1,KGDS1F,IB1F,L1F,F1F,IRET)
         IF(IRET.EQ.0) THEN
           CALL IPOLATES(IP,IPOPT,KGDS1F,KGDS2F,K1F,K2F,1,IB1F,L1F,F1F,
      &                  KI,RLAT,RLON,IB2F,L2F,F2F,IRET)
           IF(IRET.EQ.0) THEN
-            CALL IPXWAFS2(-1,K2,K2F,1,
+            CALL IPXWAFS2_GRIB1(-1,K2,K2F,1,
      &                    KGDS2,IB2,L2,F2,KGDS2F,IB2F,L2F,F2F,IRET)
           ENDIF
         ENDIF
@@ -918,9 +921,9 @@ C  REGLR TO REGLR VECTOR
 C - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 C  IRREG TO REGLR VECTOR
       ELSEIF(K1F.NE.1.AND.K2F.EQ.1.AND.IV.NE.0) THEN
-        CALL IPXWAFS2(1,K1,K1F,1,
+        CALL IPXWAFS2_GRIB1(1,K1,K1F,1,
      &                KGDS1,IB1,L1,F1,KGDS1F,IB1F,L1F,F1F,IRET)
-        CALL IPXWAFS2(1,K1,K1F,1,
+        CALL IPXWAFS2_GRIB1(1,K1,K1F,1,
      &                KGDS1,IB1,L1,G1,KGDS1F,IB1F,L1F,G1F,IRET)
         IF(IRET.EQ.0) THEN
           CALL IPOLATEV(IP,IPOPT,KGDS1F,KGDS2,K1F,K2,1,
@@ -937,26 +940,26 @@ C  REGLR TO IRREG VECTOR
         CALL IPOLATEV(IP,IPOPT,KGDS1,KGDS2F,K1,K2F,1,IB1,L1,F1,G1,
      &                KI,RLAT,RLON,CROT,SROT,IB2F,L2F,F2F,G2F,IRET)
         IF(IRET.EQ.0) THEN
-          CALL IPXWAFS2(-1,K2,K2F,1,
+          CALL IPXWAFS2_GRIB1(-1,K2,K2F,1,
      &                  KGDS2,IB2,L2,F2,KGDS2F,IB2F,L2F,F2F,IRET)
-          CALL IPXWAFS2(-1,K2,K2F,1,
+          CALL IPXWAFS2_GRIB1(-1,K2,K2F,1,
      &                  KGDS2,IB2,L2,G2,KGDS2F,IB2F,L2F,G2F,IRET)
         ENDIF
 C - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 C  IRREG TO IRREG VECTOR
       ELSEIF(K1F.NE.1.AND.K2F.NE.1.AND.IV.NE.0) THEN
-        CALL IPXWAFS2(1,K1,K1F,1,
+        CALL IPXWAFS2_GRIB1(1,K1,K1F,1,
      &                KGDS1,IB1,L1,F1,KGDS1F,IB1F,L1F,F1F,IRET)
-        CALL IPXWAFS2(1,K1,K1F,1,
+        CALL IPXWAFS2_GRIB1(1,K1,K1F,1,
      &                KGDS1,IB1,L1,G1,KGDS1F,IB1F,L1F,G1F,IRET)
         IF(IRET.EQ.0) THEN
           CALL IPOLATEV(IP,IPOPT,KGDS1F,KGDS2F,K1F,K2F,1,
      &                  IB1F,L1F,F1F,G1F,
      &                  KI,RLAT,RLON,CROT,SROT,IB2F,L2F,F2F,G2F,IRET)
           IF(IRET.EQ.0) THEN
-            CALL IPXWAFS2(-1,K2,K2F,1,
+            CALL IPXWAFS2_GRIB1(-1,K2,K2F,1,
      &                    KGDS2,IB2,L2,F2,KGDS2F,IB2F,L2F,F2F,IRET)
-            CALL IPXWAFS2(-1,K2,K2F,1,
+            CALL IPXWAFS2_GRIB1(-1,K2,K2F,1,
      &                    KGDS2,IB2,L2,G2,KGDS2F,IB2F,L2F,G2F,IRET)
           ENDIF
         ENDIF

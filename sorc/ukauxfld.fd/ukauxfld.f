@@ -64,6 +64,9 @@ ckumar
       character*80 gribfile,gribixfile,gribfileo
       character*2 clugrb,clugrbix,clugrbo
       character*6 envvar
+c     bacio takes default (4-byte) integers, while this program is
+c     compiled with 8-byte default integers (-i8).
+      integer(kind=4) lu4,lui4,luo4,iret1,iret2,iret3
 ckumar
 C
 C
@@ -97,9 +100,12 @@ c
       call getenv(envvar,gribfileo)
       print*,'grib files opened  ',gribfile,' ',gribixfile,' ',gribfileo
 c
-      call baopen(lu,gribfile,iret1)
-      call baopen(lui,gribixfile,iret2)
-      call baopen(luo,gribfileo,iret3)
+      lu4 = lu
+      lui4 = lui
+      luo4 = luo
+      call baopen(lu4,gribfile,iret1)
+      call baopen(lui4,gribixfile,iret2)
+      call baopen(luo4,gribfileo,iret3)
       print*,'iret1,iret2,iret3  ',iret1,iret2,iret3
 c
 c*** kumar

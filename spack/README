@@ -1,0 +1,17 @@
+This directory contains the Spack recipe for NCEPLIBS-util_shared, which is found under Spack as "util-shared".
+
+To use it before it is in the Spack repository, copy package.py into a local Spack package repository. With Spack 1.0 or later:
+
+    spack repo create $HOME/myrepo myrepo
+    mkdir -p $HOME/myrepo/spack_repo/myrepo/packages/util_shared
+    cp spack/package.py $HOME/myrepo/spack_repo/myrepo/packages/util_shared/
+    spack repo add $HOME/myrepo/spack_repo/myrepo
+    spack install util-shared
+
+To build a checkout of this repository instead of the develop branch:
+
+    spack develop --path $PWD util-shared@develop
+
+Loading the package (spack load util-shared, or the generated module) sets the same variables as the operational WCOSS2 util_shared/1.4.0 modulefile: UTILSHAREDROOT, USHshared, FIXshared, PARMshared, one variable per executable (ANOMGB, BULL2SEQ, ..., WEBTITLE), and the ush directory on PATH.
+
+Before each release, update this file for any changes in build options, and update .github/workflows/Spack.yml to exercise all variants. Add the release with its sha256 (version("x.y.z", sha256=...)) after the release is tagged.

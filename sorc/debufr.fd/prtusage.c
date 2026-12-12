@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 #ifdef UNDERSCORE
 #define prtusage prtusage_
 #endif

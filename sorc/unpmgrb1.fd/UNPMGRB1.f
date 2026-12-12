@@ -116,9 +116,8 @@ C
        INTEGER            NFULL (MAXFILES), NFULLW (MAXFILES)
        INTEGER            NUMREC (MAXFILES)
 c
-       INTEGER *4         JSTAT  (12)
+       INTEGER *8         KSIZE
        INTEGER *4         KBYTES, MXLEN
-       INTEGER *4         STAT
 C
        LOGICAL            KBMS (MXSIZE)
        LOGICAL            NO_IOERR
@@ -137,7 +136,6 @@ C
        DATA  NUMREC  / MAXFILES* 0     /
        DATA  NFULL   / MAXFILES* 0     /
        DATA  NFULLW  / MAXFILES* 0     /
-       DATA  FORT / 'FORT' /
 C
        DATA  ERRMSG(1) /' READ or OPEN Errors on Input/Output Files :'/
        DATA  ERRMSG(2) /' STAT Error, Unable to get File Length     :'/
@@ -196,17 +194,19 @@ C
          ENVVAR='FORT  '
          WRITE(ENVVAR(5:6),FMT='(I2)') IUN2X
          CALL GETENV(ENVVAR,FILENAME)
-         IF (STAT (TRIM(FILENAME), JSTAT) .EQ. 0) THEN  !GET FILE SIZE
+C        USE THE STANDARD INQUIRE STATEMENT INSTEAD OF THE
+C        NON-STANDARD STAT FUNCTION TO GET THE FILE SIZE.
+         INQUIRE (FILE=TRIM(FILENAME), SIZE=KSIZE)
+         IF (KSIZE .GE. 0) THEN  !GET FILE SIZE
            IERR = 0
-           K8BYTES = JSTAT(8)
+           K8BYTES = KSIZE
            PRINT *,'  File ',IN,', ',FILENAME,', contained ',K8BYTES,
      &             ' bytes'
          ELSE 
-           PRINT *,' ERROR IN FUNCTION STAT GETTING FILE INFO'
+           PRINT *,' ERROR GETTING THE FILE SIZE'
            PRINT *,' File ',IN,', Bulletin data filename = ', FILENAME
-           PRINT *,' jstat = ', JSTAT(11)
-           IERR = STAT (TRIM(FILENAME)//'\0', JSTAT)
-           PRINT *,' ierr = ', IERR
+           PRINT *,' file size = ', KSIZE
+           IERR = 1
            ISTOP = 15
            NSTOP = '15'
            ERRMSX = ERRMSG(2)

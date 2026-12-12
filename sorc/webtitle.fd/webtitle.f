@@ -44,7 +44,7 @@ C
       CHARACTER*40  line1    
       CHARACTER*40  line2    
       CHARACTER*4   tb1(2)
-      CHARACTER*2   tb2(3)
+      CHARACTER*2   tb2(4)
       BYTE       bsmdate(4)
       BYTE       retdate(4)
 

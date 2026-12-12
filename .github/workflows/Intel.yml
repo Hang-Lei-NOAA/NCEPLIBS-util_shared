@@ -1,0 +1,69 @@
+# This is a CI workflow for the NCEPLIBS-util_shared project.
+#
+# This workflow builds util_shared with the Intel compilers (the
+# compilers used on WCOSS2) and runs the CTest suite.
+name: Intel
+on:
+  push:
+  pull_request:
+    branches:
+    - develop
+  schedule:
+    # Run monthly
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+# Cancel in-progress workflows when pushing to a branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  Intel:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compilers: ["oneapi", "classic"]
+
+    steps:
+
+    - name: "Install Intel"
+      uses: NOAA-EMC/ci-install-intel-toolkit@develop
+      with:
+        oneapi-version: 2026.2
+        compiler-setup: ${{ matrix.compilers }}
+
+    - name: install-dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install libblas-dev liblapack-dev
+
+    - name: "Build dependencies"
+      uses: NOAA-EMC/ci-build-nceplibs@develop
+      with:
+        bacio-version: develop
+        w3emc-version: develop
+        w3emc-cmake-args: -DBUILD_4=ON -DBUILD_D=ON -DBUILD_8=ON -DBUILD_WITH_BUFR=OFF
+        ip-version: develop
+        bufr-version: develop
+        bufr-cmake-args: -DBUILD_TESTING=OFF -DBUILD_UTILS=OFF
+        key-prefix: Intel-${{ matrix.compilers }}-
+
+    - name: checkout
+      uses: actions/checkout@v4
+      with:
+        path: util_shared
+
+    - name: build
+      run: |
+        cd util_shared
+        mkdir build
+        cd build
+        cmake -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-bacio;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-w3emc;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-ip;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-bufr" ..
+        make -j2 VERBOSE=1
+
+    - name: test
+      run: |
+        cd $GITHUB_WORKSPACE/util_shared/build
+        ctest --output-on-failure

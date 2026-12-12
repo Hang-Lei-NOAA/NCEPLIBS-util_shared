@@ -117,18 +117,14 @@ C
 C .... Unpack Bulletin
 C
           IF (NO_IOERR2) THEN
-              IF (GRIB00) THEN
-                CALL W3AI08 (MSGA, KPDS, KGDS, KBMS, BDATA, KPTR, KERR)
-                IGRIBL = 3
-                NSTART = KPTR(9)
-                IF (KERR .NE. 0) THEN
-                  PRINT *, '  W3AI08 GRIB UNPACKER ERROR = ', KERR
-                ENDIF
-              ELSEIF (GRIB01) THEN
+C             GRIB EDITION 0 BULLETINS (GRIB00, UNPACKED WITH W3AI08)
+C             ARE NOT USED: GRIB00 IS NEVER SET, AND W3AI08 IS ONLY IN
+C             THE DEPRECATED PART OF NCEPLIBS-W3EMC.
+              IF (GRIB01) THEN
                 CALL W3FI63 (MSGA, KPDS, KGDS, KBMS, BDATA, KPTR, KERR)
                 IGRIBL = KPTR(2)
                 NSTART = KPTR(9) / 8
-                IF (KRET .NE. 0) THEN
+                IF (KERR .NE. 0) THEN
                   PRINT *, '  W3FI63 GRIB UNPACKER ERROR = ', KERR
                 ENDIF
               ENDIF

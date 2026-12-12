@@ -77,6 +77,7 @@
 */
 
 #include <stdio.h>
+#include <ctype.h>
 #include <string.h>
 #include <libgen.h>
 #include <unistd.h>
@@ -96,6 +97,17 @@
 #else
     typedef int f77int;
 #endif
+
+/*
+**  Prototypes for the Fortran and BUFRLIB routines called below.
+*/
+void cobfl( char *bfl, char *io );
+void ccbfl( void );
+void bvers( char *cverstr, size_t lcverstr );
+void prtusage( char *prgnam );
+void fdebufr( char *ofile, char *tbldir, f77int *lentd, char *tblfil,
+	      char *basic, char *forcemt,
+	      size_t lofile, size_t ltbldir, size_t ltblfil );
 
 int main( int argc, char *argv[ ] ) {
 

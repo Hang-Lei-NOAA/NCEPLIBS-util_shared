@@ -1,0 +1,130 @@
+# This is a CI workflow for the NCEPLIBS-util_shared project.
+#
+# This workflow builds util_shared with Spack, including installing
+# with the "--test root" option to run the CTest suite. It also has a
+# one-off job that validates the recipe by ensuring that every CMake
+# option that should be set in the Spack recipe is so set.
+name: Spack
+on:
+  push:
+  pull_request:
+    branches:
+    - develop
+  schedule:
+    # Run monthly
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+# Cancel in-progress workflows when pushing to a branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # This job builds with Spack using every combination of variants and runs the CTest suite each time.
+  # util-shared is not in Spack's builtin repository yet, so the recipe in spack/package.py is
+  # added through a local package repository and this checkout is built with "spack develop".
+  Spack:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ["ubuntu-latest"]
+        variants: ["+anomgb +ascii2shp +bufr", "~anomgb ~ascii2shp ~bufr"]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+
+    - name: checkout
+      uses: actions/checkout@v4
+      with:
+        path: util_shared
+
+    - name: install-dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install libopenblas-dev
+
+    - name: get-spack
+      run: |
+        git clone --depth 1 https://github.com/spack/spack.git $GITHUB_WORKSPACE/spack
+
+    - name: setup-spack
+      run: |
+        . $GITHUB_WORKSPACE/spack/share/spack/setup-env.sh
+        spack compiler find
+        spack external find cmake gmake perl python
+        # Local package repository holding this repository's recipe.
+        spack repo create $GITHUB_WORKSPACE/spack-repo localrepo
+        mkdir -p $GITHUB_WORKSPACE/spack-repo/spack_repo/localrepo/packages/util_shared
+        cp $GITHUB_WORKSPACE/util_shared/spack/package.py $GITHUB_WORKSPACE/spack-repo/spack_repo/localrepo/packages/util_shared/
+        spack repo add $GITHUB_WORKSPACE/spack-repo/spack_repo/localrepo
+        spack info util-shared
+        # Environment that builds this checkout, with the system OpenBLAS
+        # (needed by ip) instead of building it.
+        mkdir -p $GITHUB_WORKSPACE/spack-env
+        cat > $GITHUB_WORKSPACE/spack-env/spack.yaml <<EOT
+        spack:
+          specs:
+          - util-shared@develop ${{ matrix.variants }}
+          concretizer:
+            unify: true
+          packages:
+            all:
+              providers:
+                blas: [openblas]
+                lapack: [openblas]
+            openblas:
+              buildable: false
+              externals:
+              - spec: openblas@0.3.26
+                prefix: /usr
+          develop:
+            util-shared:
+              spec: util-shared@develop
+              path: $GITHUB_WORKSPACE/util_shared
+        EOT
+        cat $GITHUB_WORKSPACE/spack-env/spack.yaml
+        spack -e $GITHUB_WORKSPACE/spack-env concretize
+
+    - name: build-and-test
+      run: |
+        . $GITHUB_WORKSPACE/spack/share/spack/setup-env.sh
+        spack -e $GITHUB_WORKSPACE/spack-env install --fail-fast -j 4 --test root
+
+    - name: check-environment
+      run: |
+        . $GITHUB_WORKSPACE/spack/share/spack/setup-env.sh
+        eval "$(spack -e $GITHUB_WORKSPACE/spack-env load --sh util-shared)"
+        set -x
+        for v in BULL2SEQ BULLPROI SUPVIT MKGRB25 OVERGRIDID OVERDATEGRIB UKAUXFLD UNPMGRB1 MK125FLS MK125FLW WEBTITLE; do
+          test -x "${!v}"
+        done
+        if [[ "${{ matrix.variants }}" == *"+anomgb"* ]]; then test -x "$ANOMGB"; fi
+        if [[ "${{ matrix.variants }}" == *"+ascii2shp"* ]]; then test -x "$ASCII2SHP"; fi
+        if [[ "${{ matrix.variants }}" == *"+bufr"* ]]; then test -x "$DEBUFR"; test -x "$CWORDSH"; fi
+        test -d "$USHshared" && test -d "$FIXshared" && test -d "$PARMshared"
+        which cwordsh
+
+    - name: upload-logs
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: spack-logs-${{ strategy.job-index }}
+        path: |
+          util_shared/spack-build-*.txt
+          util_shared/build-*/CMakeFiles/*.log
+          util_shared/build-*/Testing/Temporary/LastTest.log
+        if-no-files-found: ignore
+
+  # This job validates the Spack recipe by making sure each cmake build option is represented
+  recipe-check:
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - name: recipe-check
+      uses: NOAA-EMC/ci-check-spack-recipe@develop
+      with:
+        recipe-file: package/spack/package.py
+        cmakelists-txt: package/CMakeLists.txt
+        ignore-list: ENABLE_DOCS

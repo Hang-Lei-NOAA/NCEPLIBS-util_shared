@@ -1,0 +1,63 @@
+# This is a CI workflow for the NCEPLIBS-util_shared project.
+#
+# This workflow builds util_shared on MacOS with GNU Fortran and runs
+# the CTest suite.
+name: MacOS
+on:
+  push:
+  pull_request:
+    branches:
+    - develop
+  schedule:
+    # Run monthly
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+# Cancel in-progress workflows when pushing to a branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  MacOS:
+    runs-on: macos-latest
+    env:
+      FC: gfortran-14
+      CC: gcc
+
+    strategy:
+      fail-fast: false
+      matrix:
+        bacio-version: [2.4.1, 2.6.0]
+
+    steps:
+
+    - name: "Build dependencies"
+      uses: NOAA-EMC/ci-build-nceplibs@develop
+      with:
+        bacio-version: v${{ matrix.bacio-version }}
+        w3emc-version: develop
+        w3emc-cmake-args: -DBUILD_4=ON -DBUILD_D=ON -DBUILD_8=ON -DBUILD_WITH_BUFR=OFF
+        ip-version: develop
+        bufr-version: develop
+        bufr-cmake-args: -DBUILD_TESTING=OFF -DBUILD_UTILS=OFF
+        key-prefix: MacOS-
+        key-suffix: -bacio-${{ matrix.bacio-version }}
+
+    - name: checkout
+      uses: actions/checkout@v4
+      with:
+        path: util_shared
+
+    - name: build
+      run: |
+        cd util_shared
+        mkdir build
+        cd build
+        cmake -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-bacio;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-w3emc;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-ip;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-bufr" -DCMAKE_BUILD_TYPE=Debug ..
+        make -j2 VERBOSE=1
+
+    - name: test
+      run: |
+        cd $GITHUB_WORKSPACE/util_shared/build
+        ctest --output-on-failure

@@ -1,0 +1,91 @@
+# This is a CI workflow for the NCEPLIBS-util_shared project.
+#
+# This workflow builds util_shared in debug mode with warnings and the
+# address sanitizer, and separately with code coverage, and runs the
+# CTest suite for each.
+name: developer
+on:
+  push:
+  pull_request:
+    branches:
+    - develop
+  workflow_dispatch:
+
+# Cancel in-progress workflows when pushing to a branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  developer:
+    runs-on: ubuntu-24.04
+    env:
+      CC: gcc
+      FC: gfortran
+
+    strategy:
+      fail-fast: false
+      matrix:
+        config: ["asan/warning check", "code coverage"]
+
+    steps:
+
+    - name: install-dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install libopenblas-serial-dev gcovr
+
+    - name: "Build dependencies"
+      uses: NOAA-EMC/ci-build-nceplibs@develop
+      with:
+        bacio-version: develop
+        w3emc-version: develop
+        w3emc-cmake-args: -DBUILD_4=ON -DBUILD_D=ON -DBUILD_8=ON -DBUILD_WITH_BUFR=OFF
+        ip-version: develop
+        bufr-version: develop
+        bufr-cmake-args: -DBUILD_TESTING=OFF -DBUILD_UTILS=OFF
+        key-prefix: developer-
+
+    - name: checkout
+      uses: actions/checkout@v4
+      with:
+        path: util_shared
+
+    - name: asan
+      if: matrix.config == 'asan/warning check'
+      run: |
+        set -x
+        cd util_shared
+        mkdir build
+        cd build
+        cmake -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-bacio;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-w3emc;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-ip;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-bufr" \
+          -DCMAKE_Fortran_FLAGS="-g -O0 -Wall -fno-omit-frame-pointer -fsanitize=address" \
+          -DCMAKE_C_FLAGS="-g -O0 -Wall -fno-omit-frame-pointer -fsanitize=address" \
+          -DCMAKE_BUILD_TYPE=Debug ..
+        make -j2 VERBOSE=1
+        ctest --verbose --output-on-failure
+
+    - name: coverage
+      if: matrix.config == 'code coverage'
+      run: |
+        set -x
+        cd util_shared
+        mkdir build
+        cd build
+        cmake -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-bacio;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-w3emc;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-ip;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-bufr" \
+          -DCMAKE_Fortran_FLAGS="-g -fprofile-abs-path -fprofile-arcs -ftest-coverage -O0" \
+          -DCMAKE_C_FLAGS="-g -fprofile-abs-path -fprofile-arcs -ftest-coverage -O0" ..
+        make -j2 VERBOSE=1
+        ctest --verbose --output-on-failure --no-tests=error
+        cd ..
+        gcovr --root . -v --exclude tests --exclude build/CMakeFiles --print-summary --html-details build/test-coverage.html --xml coverage.xml
+
+    - name: upload-test-coverage
+      if: matrix.config == 'code coverage'
+      uses: actions/upload-artifact@v4
+      with:
+        name: util_shared-test-coverage
+        path: |
+          util_shared/coverage.xml
+          util_shared/build/*.html
+          util_shared/build/*.css

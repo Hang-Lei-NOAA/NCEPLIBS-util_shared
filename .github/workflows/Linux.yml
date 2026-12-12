@@ -1,0 +1,96 @@
+# This is a CI workflow for the NCEPLIBS-util_shared project.
+#
+# This workflow builds util_shared with GNU compilers against the
+# current NCEPLIBS releases and against the versions used for the
+# WCOSS2 build of util_shared 1.4.0, and runs
+# the CTest suite.
+name: Linux
+on:
+  push:
+  pull_request:
+    branches:
+    - develop
+  schedule:
+    # Run monthly
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+# Cancel in-progress workflows when pushing to a branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  Linux:
+    runs-on: ubuntu-24.04
+    env:
+      CC: gcc
+      FC: gfortran
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        # Current releases: w3nco is part of w3emc, sp is part of ip.
+        - name: current
+          bacio-version: v2.6.0
+          w3emc-version: v2.12.0
+          ip-version: v5.1.0
+          sp-version: ""
+          bufr-version: v12.1.0
+        # Versions used on WCOSS2 (w3emc 2.10.0 is the first release
+        # that includes w3nco).
+        - name: wcoss2
+          bacio-version: v2.4.1
+          w3emc-version: v2.10.0
+          ip-version: v3.3.3
+          sp-version: v2.3.3
+          bufr-version: bufr_v11.4.0
+
+    steps:
+
+    - name: install-dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install libopenblas-serial-dev
+
+    - name: "Build dependencies"
+      uses: NOAA-EMC/ci-build-nceplibs@develop
+      with:
+        bacio-version: ${{ matrix.bacio-version }}
+        bacio-cmake-args: -DCMAKE_Fortran_FLAGS=-fallow-argument-mismatch
+        w3emc-version: ${{ matrix.w3emc-version }}
+        w3emc-cmake-args: -DBUILD_4=ON -DBUILD_D=ON -DBUILD_8=ON -DBUILD_WITH_BUFR=OFF -DCMAKE_Fortran_FLAGS=-fallow-argument-mismatch
+        sp-version: ${{ matrix.sp-version }}
+        sp-cmake-args: -DCMAKE_Fortran_FLAGS=-fallow-argument-mismatch
+        ip-version: ${{ matrix.ip-version }}
+        ip-cmake-args: -DCMAKE_Fortran_FLAGS=-fallow-argument-mismatch
+        bufr-version: ${{ matrix.bufr-version }}
+        bufr-cmake-args: -DBUILD_TESTING=OFF -DENABLE_TESTS=OFF -DCMAKE_Fortran_FLAGS=-fallow-argument-mismatch
+        key-suffix: -${{ matrix.name }}
+
+    - name: checkout
+      uses: actions/checkout@v4
+      with:
+        path: util_shared
+
+    - name: build
+      run: |
+        set -x
+        cd util_shared
+        mkdir build
+        cd build
+        cmake -DCMAKE_INSTALL_PREFIX=$GITHUB_WORKSPACE/install \
+          -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-bacio;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-w3emc;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-ip;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-sp;$GITHUB_WORKSPACE/nceplibs/NCEPLIBS-bufr" ..
+        make -j2 VERBOSE=1
+
+    - name: test
+      run: |
+        cd $GITHUB_WORKSPACE/util_shared/build
+        ctest --output-on-failure
+
+    - name: install
+      run: |
+        cd $GITHUB_WORKSPACE/util_shared/build
+        make install
+        ls -R $GITHUB_WORKSPACE/install/bin
+        cat $GITHUB_WORKSPACE/install/share/modulefiles/util_shared/*.lua

@@ -40,8 +40,8 @@ C
        CHARACTER * 80     COMND
 C
 C
-       INTEGER*4          JSTAT (12)
-       INTEGER*4          MXLEN, STAT
+       INTEGER*8          KSIZE
+       INTEGER*4          MXLEN
        INTEGER*4          KBYTES
        INTEGER            IRETC
 C
@@ -65,8 +65,11 @@ C ....   WORD 8 OF ARRAY JSTAT HAS THE NUMBER OF BYTES IN FILE
 C ....   IF YOUR COMPUTER DOES NOT HAVE THE C FUNCTION STAT
 C ....   COMMENT OUT THE NEXT 17 LINES
 C
-         IF (STAT (FILENAME, JSTAT).EQ.0) THEN
-           KBYTES = JSTAT(8)
+C        USE THE STANDARD INQUIRE STATEMENT INSTEAD OF THE
+C        NON-STANDARD STAT FUNCTION TO GET THE FILE SIZE.
+         INQUIRE (FILE=FILENAME, SIZE=KSIZE)
+         IF (KSIZE .GE. 0) THEN
+           KBYTES = KSIZE
            PRINT *,' NUMBER OF BYTES IN GRIB FILE = ',KBYTES
            IF (KBYTES .GT. MXLEN ) THEN
              PRINT *,' GRIB INPUT FILE IS TOO BIG FOR PROGRAM '
@@ -74,11 +77,9 @@ C
              IRETC =  25
            END IF
          ELSE
-           PRINT *,' ERROR IN FUNCTION STAT GETTING FILE STATS'
+           PRINT *,' ERROR GETTING THE FILE SIZE'
            PRINT *, ' Bulletin data filename = ', FILENAME
-           PRINT *,   ' JSTAT = ',  jstat(8)
-           ierr  =  STAT (FILENAME, JSTAT)
-           PRINT *, ' ierr = ', ierr
+           PRINT *, ' FILE SIZE = ', KSIZE
            IRETC =  20
          END IF
 C
